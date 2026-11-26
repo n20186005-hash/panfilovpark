@@ -15,14 +15,19 @@ export function pagePath(locale: Locale): string {
   return locale === 'kk' ? '/' : `/${locale}/`;
 }
 
+/** Localized page path, with the established locale homepage as the default. */
+export function localizedPath(locale: Locale, translatedSlug?: string): string {
+  return pagePath(locale) + (translatedSlug ? translatedSlug + '/' : '');
+}
+
 /** Absolute URL for a locale page, given the site origin (no trailing slash). */
 export function pageUrl(base: string, locale: Locale): string {
   return base + pagePath(locale);
 }
 
 /** hreflang alternates incl. x-default -> English (international fallback). */
-export function hreflangAlternates(base: string): { hreflang: string; href: string }[] {
-  const pairs: {hreflang:string;href:string}[] = locales.map((l) => ({ hreflang: l, href: pageUrl(base, l) }));
-  pairs.push({ hreflang: 'x-default', href: pageUrl(base, 'en') });
+export function hreflangAlternates(base: string, translatedSlug?: string): { hreflang: string; href: string }[] {
+  const pairs: {hreflang:string;href:string}[] = locales.map((l) => ({ hreflang: l, href: base + localizedPath(l, translatedSlug) }));
+  pairs.push({ hreflang: 'x-default', href: base + localizedPath('en', translatedSlug) });
   return pairs;
 }

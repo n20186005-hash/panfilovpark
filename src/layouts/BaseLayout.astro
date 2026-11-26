@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css';
-import { locales, localeMeta, pagePath, hreflangAlternates, SITE } from '../i18n';
+import { locales, localeMeta, pagePath, localizedPath, hreflangAlternates, SITE } from '../i18n';
 import { content } from '../content/guide';
 
 interface Props {
@@ -11,9 +11,10 @@ interface Props {
   noindex?: boolean;
   /** Absolute-in-site path incl. slashes, e.g. "/en/opening-hours/". Defaults to the locale home. */
   path?: string;
+  translatedSlug?: string;
 }
 
-const { locale, title, description, jsonLd = [], noindex=false, path } = Astro.props;
+const { locale, title, description, jsonLd = [], noindex=false, path, translatedSlug } = Astro.props;
 
 const base = (Astro.site?.href ?? SITE).replace(/\/$/, '');
 const canonical = base + (path ?? pagePath(locale));
@@ -22,8 +23,8 @@ const localImage = base + '/images/og-panfilov.png';
 const isHome = ['/', '/en/', '/ru/'].includes(new URL(canonical).pathname);
 const alternates = noindex
   ? []
-  : isHome
-    ? hreflangAlternates(base)
+  : isHome || translatedSlug
+    ? hreflangAlternates(base, translatedSlug)
     : [{ hreflang: 'en', href: canonical }, { hreflang: 'x-default', href: canonical }];
 
 const c = content[locale];
@@ -73,7 +74,7 @@ const meta = localeMeta[locale];
           <a href={`${pagePath(locale)}#faq`}>{nav[3]}</a>
         </nav>
         <div class="flex items-center gap-2 text-sm">
-          {switcher.map((l) => <a href={pagePath(l)} hreflang={l} lang={l} aria-label={({kk:"Қазақша",ru:"Русский",en:"English"})[l]} class="rounded-full border border-white/20 px-3 py-1 text-stone-200 hover:bg-white/10">{l.toUpperCase()}</a>)}
+          {switcher.map((l) => <a href={localizedPath(l, translatedSlug)} hreflang={l} lang={l} aria-label={({kk:"Қазақша",ru:"Русский",en:"English"})[l]} class="rounded-full border border-white/20 px-3 py-1 text-stone-200 hover:bg-white/10">{l.toUpperCase()}</a>)}
         </div>
       </div>
     </header>
@@ -92,7 +93,7 @@ const meta = localeMeta[locale];
           </p>
         </div>
         <div class="flex items-center gap-2 text-sm">
-          {switcher.map((l) => <a href={pagePath(l)} hreflang={l} lang={l} aria-label={({kk:"Қазақша",ru:"Русский",en:"English"})[l]} class="rounded-full border border-white/20 px-3 py-1 text-stone-200 hover:bg-white/10">{l.toUpperCase()}</a>)}
+          {switcher.map((l) => <a href={localizedPath(l, translatedSlug)} hreflang={l} lang={l} aria-label={({kk:"Қазақша",ru:"Русский",en:"English"})[l]} class="rounded-full border border-white/20 px-3 py-1 text-stone-200 hover:bg-white/10">{l.toUpperCase()}</a>)}
         </div>
       </div>
       <div class="container mt-8 grid md:grid-cols-3 gap-4 text-sm text-stone-300">

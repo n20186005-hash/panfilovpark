@@ -1,6 +1,7 @@
 ---
 import { content } from '../content/guide';
-import type { Locale } from '../i18n';
+import { localizedPath, type Locale } from '../i18n';
+import { kunaevApartment, kunaevApartmentSlug } from '../content/kunaev-apartment';
 import GuidesSection from './GuidesSection.astro';
 
 interface Props {
@@ -107,6 +108,11 @@ const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(c.attractionN
       </div>
     ))}
   </div>
+  <p class="mt-6">
+    <a class="text-[#edd69c] underline" href={localizedPath(locale, kunaevApartmentSlug)}>
+      {kunaevApartment[locale].name}
+    </a>
+  </p>
 </section>
 
 <GuidesSection />
